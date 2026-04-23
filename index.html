@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Agência Digital Completa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes do Google (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#8b5cf6', // Purple 500
+                        secondary: '#3b82f6', // Blue 500
+                        dark: '#0f172a', // Slate 900
+                        darker: '#020617', // Slate 950
+                        card: '#1e293b', // Slate 800
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Glassmorphism */
+        .glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover Cards */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        /* Page Transition */
+        .page-content {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Esconder páginas não ativas */
+        .hidden-page { display: none; }
+    </style>
+</head>
+<body class="bg-darker text-slate-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- Header Fixo -->
+    <header class="fixed w-full top-0 z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="navigate('home')">
+                    <i class="ph-fill ph-hexagon text-primary text-3xl"></i>
+                    <span class="text-white font-bold text-xl tracking-tight">NEXUS</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <button onclick="navigate('home')" class="nav-link text-white transition-colors text-sm font-medium" data-target="home">Início</button>
+                    <button onclick="navigate('sobre')" class="nav-link text-slate-400 hover:text-white transition-colors text-sm font-medium" data-target="sobre">Sobre Nós</button>
+                    <button onclick="navigate('servicos')" class="nav-link text-slate-400 hover:text-white transition-colors text-sm font-medium" data-target="servicos">Serviços</button>
+                    <button onclick="navigate('portfolio')" class="nav-link text-slate-400 hover:text-white transition-colors text-sm font-medium" data-target="portfolio">Portfólio</button>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex">
+                    <button onclick="navigate('contato')" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2.5 rounded-full font-medium text-sm hover:shadow-lg hover:shadow-primary/30 transition-all transform hover:scale-105">
+                        Fale Conosco
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark border-b border-slate-800 absolute w-full shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <button onclick="navigate('home')" class="w-full text-left block px-3 py-2 text-base font-medium text-white hover:bg-slate-800 rounded-md">Início</button>
+                <button onclick="navigate('sobre')" class="w-full text-left block px-3 py-2 text-base font-medium text-slate-300 hover:bg-white hover:bg-slate-800 rounded-md">Sobre Nós</button>
+                <button onclick="navigate('servicos')" class="w-full text-left block px-3 py-2 text-base font-medium text-slate-300 hover:bg-white hover:bg-slate-800 rounded-md">Serviços</button>
+                <button onclick="navigate('portfolio')" class="w-full text-left block px-3 py-2 text-base font-medium text-slate-300 hover:bg-white hover:bg-slate-800 rounded-md">Portfólio</button>
+                <button onclick="navigate('contato')" class="w-full block px-3 py-3 mt-4 text-center bg-gradient-to-r from-primary to-secondary text-white rounded-md font-bold">Fale Conosco</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTAINER DE PÁGINAS -->
+    <main id="app-container" class="pt-20">
+
+        <!-- ================= PÁGINA 1: INÍCIO ================= -->
+        <div id="page-home" class="page-content block">
+            <!-- Hero Section -->
+            <section class="relative pt-20 pb-20 lg:pt-32 lg:pb-32 overflow-hidden">
+                <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[100px] -z-10"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-[100px] -z-10"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 text-sm font-medium text-primary mb-8 reveal">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                        </span>
+                        A Nova Era Digital
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-6 reveal" style="transition-delay: 100ms;">
+                        Criamos o <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Futuro</span><br> da sua Empresa.
+                    </h1>
+                    
+                    <p class="mt-4 text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 reveal" style="transition-delay: 200ms;">
+                        Transformamos ideias em experiências digitais elegantes, performáticas e focadas em conversão usando IA e design de elite.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 reveal" style="transition-delay: 300ms;">
+                        <button onclick="navigate('portfolio')" class="px-8 py-4 bg-white text-darker font-bold rounded-full hover:bg-slate-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                            Ver Nossos Trabalhos
+                        </button>
+                        <button onclick="navigate('contato')" class="px-8 py-4 border border-slate-600 text-white font-medium rounded-full hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+                            Começar Projeto <i class="ph ph-arrow-right text-xl"></i>
+                        </button>
+                    </div>
+
+                    <div class="mt-20 relative mx-auto w-full max-w-5xl reveal" style="transition-delay: 400ms;">
+                        <div class="rounded-2xl border border-slate-700/50 overflow-hidden shadow-2xl shadow-primary/10">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Dashboard" class="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Features -->
+            <section class="py-20 bg-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-b border-slate-800 py-16">
+                        <div class="text-center reveal">
+                            <h3 class="text-4xl font-extrabold text-white mb-2">98%</h3>
+                            <p class="text-slate-400">Satisfação dos Clientes</p>
+                        </div>
+                        <div class="text-center reveal" style="transition-delay: 100ms;">
+                            <h3 class="text-4xl font-extrabold text-white mb-2">+150</h3>
+                            <p class="text-slate-400">Projetos Entregues</p>
+                        </div>
+                        <div class="text-center reveal" style="transition-delay: 200ms;">
+                            <h3 class="text-4xl font-extrabold text-white mb-2">12</h3>
+                            <p class="text-slate-400">Prêmios de Design</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA 2: SOBRE NÓS ================= -->
+        <div id="page-sobre" class="page-content hidden-page">
+            <section class="py-20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[100px] -z-10"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Nossa <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">História</span></h1>
+                        <p class="text-xl text-slate-400">Somos mais do que uma agência. Somos seus parceiros de inovação tecnológica.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24 reveal">
+                        <div>
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Equipe" class="rounded-2xl shadow-xl border border-slate-700/50">
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-white mb-4">Como tudo começou</h3>
+                            <p class="text-slate-400 mb-6 leading-relaxed">
+                                Fundada em 2020, a Nexus nasceu da frustração com sites lentos e designs genéricos. Nossa missão desde o primeiro dia foi combinar a estética visual perfeita com código de altíssima performance.
+                            </p>
+                            <p class="text-slate-400 leading-relaxed mb-6">
+                                Hoje, contamos com uma equipe global de desenvolvedores criativos e designers obcecados por detalhes, ajudando marcas a dominarem seus mercados.
+                            </p>
+                            <div class="flex gap-4">
+                                <div class="bg-card p-4 rounded-xl border border-slate-700 w-full text-center">
+                                    <i class="ph ph-target text-primary text-3xl mb-2"></i>
+                                    <h4 class="text-white font-bold">Missão</h4>
+                                </div>
+                                <div class="bg-card p-4 rounded-xl border border-slate-700 w-full text-center">
+                                    <i class="ph ph-eye text-secondary text-3xl mb-2"></i>
+                                    <h4 class="text-white font-bold">Visão</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Equipe -->
+                    <div class="text-center mb-12 reveal">
+                        <h2 class="text-3xl font-bold text-white">Liderança Criativa</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-card rounded-2xl p-6 border border-slate-700 text-center reveal card-hover">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=300&auto=format&fit=crop" alt="CEO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-slate-800">
+                            <h4 class="text-white font-bold text-xl">Roberto Almeida</h4>
+                            <p class="text-primary text-sm mb-4">CEO & Fundador</p>
+                            <div class="flex justify-center gap-3 text-slate-400">
+                                <a href="#" class="hover:text-white"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                                <a href="#" class="hover:text-white"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
+                            </div>
+                        </div>
+                        <div class="bg-card rounded-2xl p-6 border border-slate-700 text-center reveal card-hover" style="transition-delay: 100ms;">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop" alt="CTO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-slate-800">
+                            <h4 class="text-white font-bold text-xl">Amanda Torres</h4>
+                            <p class="text-primary text-sm mb-4">CTO & Desenvolvedora Chefe</p>
+                            <div class="flex justify-center gap-3 text-slate-400">
+                                <a href="#" class="hover:text-white"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                                <a href="#" class="hover:text-white"><i class="ph-fill ph-github-logo text-xl"></i></a>
+                            </div>
+                        </div>
+                        <div class="bg-card rounded-2xl p-6 border border-slate-700 text-center reveal card-hover" style="transition-delay: 200ms;">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=300&auto=format&fit=crop" alt="Head of Design" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover border-4 border-slate-800">
+                            <h4 class="text-white font-bold text-xl">Marcus Vinícius</h4>
+                            <p class="text-primary text-sm mb-4">Head de UI/UX</p>
+                            <div class="flex justify-center gap-3 text-slate-400">
+                                <a href="#" class="hover:text-white"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                                <a href="#" class="hover:text-white"><i class="ph-fill ph-dribbble-logo text-xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA 3: SERVIÇOS ================= -->
+        <div id="page-servicos" class="page-content hidden-page bg-dark">
+            <section class="py-20 relative">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Nossos <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Serviços</span></h1>
+                        <p class="text-xl text-slate-400">Desenvolvimento Full-Stack, Design Premium e Integração com Inteligência Artificial.</p>
+                    </div>
+
+                    <div class="space-y-16">
+                        <!-- Serviço 1 -->
+                        <div class="flex flex-col md:flex-row gap-10 items-center bg-card p-8 md:p-12 rounded-3xl border border-slate-700 reveal">
+                            <div class="w-full md:w-1/2">
+                                <div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6">
+                                    <i class="ph ph-paint-brush-broad text-primary text-4xl"></i>
+                                </div>
+                                <h3 class="text-3xl font-bold text-white mb-4">Design UI/UX Premium</h3>
+                                <p class="text-slate-400 mb-6 leading-relaxed">Não fazemos apenas sites bonitos. Criamos interfaces pensadas na jornada do usuário (UX), garantindo que cada clique seja intuitivo e leve à conversão.</p>
+                                <ul class="space-y-3 text-slate-300">
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-primary"></i> Prototipagem no Figma</li>
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-primary"></i> Design Systems Escaláveis</li>
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-primary"></i> Testes de Usabilidade</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1000&auto=format&fit=crop" alt="Design UI" class="rounded-2xl shadow-2xl">
+                            </div>
+                        </div>
+
+                        <!-- Serviço 2 -->
+                        <div class="flex flex-col md:flex-row-reverse gap-10 items-center bg-card p-8 md:p-12 rounded-3xl border border-slate-700 reveal">
+                            <div class="w-full md:w-1/2">
+                                <div class="w-16 h-16 bg-secondary/20 rounded-2xl flex items-center justify-center mb-6">
+                                    <i class="ph ph-code-block text-secondary text-4xl"></i>
+                                </div>
+                                <h3 class="text-3xl font-bold text-white mb-4">Desenvolvimento Web Avançado</h3>
+                                <p class="text-slate-400 mb-6 leading-relaxed">Código limpo, arquitetura moderna (React, Next.js, Tailwind) e servidores otimizados. Seu site carregará em piscar de olhos.</p>
+                                <ul class="space-y-3 text-slate-300">
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-secondary"></i> Single Page Applications (SPA)</li>
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-secondary"></i> E-commerces de Alta Conversão</li>
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-secondary"></i> Painéis e Dashboards</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1000&auto=format&fit=crop" alt="Código" class="rounded-2xl shadow-2xl">
+                            </div>
+                        </div>
+
+                        <!-- Serviço 3 -->
+                        <div class="flex flex-col md:flex-row gap-10 items-center bg-card p-8 md:p-12 rounded-3xl border border-slate-700 reveal">
+                            <div class="w-full md:w-1/2">
+                                <div class="w-16 h-16 bg-pink-500/20 rounded-2xl flex items-center justify-center mb-6">
+                                    <i class="ph ph-brain text-pink-500 text-4xl"></i>
+                                </div>
+                                <h3 class="text-3xl font-bold text-white mb-4">Integração com IA</h3>
+                                <p class="text-slate-400 mb-6 leading-relaxed">Automatize seu negócio. Integramos ferramentas como ChatGPT, automação de atendimento e análise de dados para colocar sua empresa no futuro.</p>
+                                <ul class="space-y-3 text-slate-300">
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-pink-500"></i> Chatbots Inteligentes Customizados</li>
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-pink-500"></i> Automação de Processos (RPA)</li>
+                                    <li class="flex items-center gap-2"><i class="ph-bold ph-check text-pink-500"></i> Geração de Conteúdo Automática</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000&auto=format&fit=crop" alt="Inteligência Artificial" class="rounded-2xl shadow-2xl">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA 4: PORTFÓLIO ================= -->
+        <div id="page-portfolio" class="page-content hidden-page">
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Nosso <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Portfólio</span></h1>
+                        <p class="text-xl text-slate-400">Explore os projetos que transformaram a realidade digital de nossos clientes.</p>
+                    </div>
+
+                    <!-- Grid de Projetos -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Projeto 1 -->
+                        <div class="group relative rounded-2xl overflow-hidden border border-slate-700 reveal card-hover">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop" alt="Projeto 1" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker via-darker/60 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8">
+                                <span class="text-primary text-sm font-bold mb-2 block">Fintech App</span>
+                                <h3 class="text-2xl font-bold text-white mb-2">Nexus Pay Dashboard</h3>
+                                <p class="text-slate-300 text-sm">Redesign completo da interface do usuário para um aplicativo de finanças.</p>
+                            </div>
+                        </div>
+
+                        <!-- Projeto 2 -->
+                        <div class="group relative rounded-2xl overflow-hidden border border-slate-700 reveal card-hover" style="transition-delay: 100ms;">
+                            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1000&auto=format&fit=crop" alt="Projeto 2" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker via-darker/60 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8">
+                                <span class="text-secondary text-sm font-bold mb-2 block">E-Commerce</span>
+                                <h3 class="text-2xl font-bold text-white mb-2">Lumina Store</h3>
+                                <p class="text-slate-300 text-sm">Loja virtual de alta conversão desenvolvida com React e Shopify.</p>
+                            </div>
+                        </div>
+
+                        <!-- Projeto 3 -->
+                        <div class="group relative rounded-2xl overflow-hidden border border-slate-700 reveal card-hover">
+                            <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?q=80&w=1000&auto=format&fit=crop" alt="Projeto 3" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker via-darker/60 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8">
+                                <span class="text-pink-500 text-sm font-bold mb-2 block">SaaS / Web App</span>
+                                <h3 class="text-2xl font-bold text-white mb-2">TaskFlow CRM</h3>
+                                <p class="text-slate-300 text-sm">Sistema de gestão interno integrado com Inteligência Artificial.</p>
+                            </div>
+                        </div>
+
+                        <!-- Projeto 4 -->
+                        <div class="group relative rounded-2xl overflow-hidden border border-slate-700 reveal card-hover" style="transition-delay: 100ms;">
+                            <img src="https://images.unsplash.com/photo-1618761714954-0b8cd0026356?q=80&w=1000&auto=format&fit=crop" alt="Projeto 4" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker via-darker/60 to-transparent opacity-90"></div>
+                            <div class="absolute bottom-0 left-0 p-8">
+                                <span class="text-green-500 text-sm font-bold mb-2 block">Institucional</span>
+                                <h3 class="text-2xl font-bold text-white mb-2">EcoVita Energy</h3>
+                                <p class="text-slate-300 text-sm">Website corporativo focado em sustentabilidade e energia limpa.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-16 text-center reveal">
+                        <button class="px-8 py-4 border border-slate-600 text-white font-medium rounded-full hover:bg-slate-800 transition-colors">
+                            Carregar Mais Projetos
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PÁGINA 5: CONTATO ================= -->
+        <div id="page-contato" class="page-content hidden-page bg-dark">
+            <section class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row gap-16">
+                        
+                        <!-- Info Contato -->
+                        <div class="w-full lg:w-1/3 reveal">
+                            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Vamos <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Conversar</span></h1>
+                            <p class="text-slate-400 mb-10">Tem um projeto em mente ou precisa de uma consultoria técnica? Mande uma mensagem e nossa equipe entrará em contato em até 24h.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-card rounded-full flex items-center justify-center border border-slate-700 shrink-0">
+                                        <i class="ph ph-envelope-simple text-primary text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold">Email</h4>
+                                        <p class="text-slate-400">ola@nexusagencia.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-card rounded-full flex items-center justify-center border border-slate-700 shrink-0">
+                                        <i class="ph ph-phone text-primary text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold">Telefone / WhatsApp</h4>
+                                        <p class="text-slate-400">+55 (11) 99999-9999</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-card rounded-full flex items-center justify-center border border-slate-700 shrink-0">
+                                        <i class="ph ph-map-pin text-primary text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold">Escritório</h4>
+                                        <p class="text-slate-400">Av. Paulista, 1000 - São Paulo, SP<br>Brasil</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formulário -->
+                        <div class="w-full lg:w-2/3 bg-card p-8 md:p-10 rounded-3xl border border-slate-700 shadow-2xl reveal" style="transition-delay: 100ms;">
+                            <form onsubmit="event.preventDefault(); showSuccessMessage();" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Nome Completo</label>
+                                        <input type="text" required class="w-full bg-darker border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="João da Silva">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Empresa</label>
+                                        <input type="text" class="w-full bg-darker border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Sua Empresa Ltda">
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">E-mail Corporativo</label>
+                                        <input type="email" required class="w-full bg-darker border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="joao@empresa.com">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-300 mb-2">Orçamento Estimado</label>
+                                        <select class="w-full bg-darker border border-slate-700 rounded-xl px-4 py-3 text-slate-300 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                                            <option>Menos de R$ 5.000</option>
+                                            <option>R$ 5.000 - R$ 15.000</option>
+                                            <option>R$ 15.000 - R$ 50.000</option>
+                                            <option>Mais de R$ 50.000</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-2">Detalhes do Projeto</label>
+                                    <textarea required rows="4" class="w-full bg-darker border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none" placeholder="Conte-nos um pouco sobre o que você precisa..."></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 rounded-xl hover:shadow-lg hover:shadow-primary/30 transition-all transform hover:scale-[1.02]">
+                                    Enviar Mensagem
+                                </button>
+                                
+                                <!-- Mensagem de Sucesso (Mock) -->
+                                <div id="success-msg" class="hidden mt-4 p-4 bg-green-500/10 border border-green-500/50 rounded-xl text-green-400 text-center font-medium">
+                                    Mensagem enviada com sucesso! Retornaremos em breve.
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer Global -->
+    <footer class="bg-darker border-t border-slate-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4 cursor-pointer" onclick="navigate('home')">
+                        <i class="ph-fill ph-hexagon text-primary text-3xl"></i>
+                        <span class="text-white font-bold text-xl tracking-tight">NEXUS</span>
+                    </div>
+                    <p class="text-slate-400 max-w-sm mb-6">Agência digital focada em criar experiências de alto nível, unindo design de elite e desenvolvimento moderno.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-card rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary transition-all"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 bg-card rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary transition-all"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 bg-card rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary transition-all"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Navegação</h4>
+                    <ul class="space-y-2">
+                        <li><button onclick="navigate('home')" class="text-slate-400 hover:text-white transition-colors">Início</button></li>
+                        <li><button onclick="navigate('sobre')" class="text-slate-400 hover:text-white transition-colors">Sobre Nós</button></li>
+                        <li><button onclick="navigate('servicos')" class="text-slate-400 hover:text-white transition-colors">Serviços</button></li>
+                        <li><button onclick="navigate('portfolio')" class="text-slate-400 hover:text-white transition-colors">Portfólio</button></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors">Termos de Uso</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors">Política de Privacidade</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm text-center md:text-left">© 2024 Nexus Agência Digital. Todos os direitos reservados.</p>
+                <p class="text-slate-500 text-sm flex items-center gap-1">Feito com <i class="ph-fill ph-heart text-red-500"></i> no Brasil</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Sistema de Navegação SPA (Single Page Application)
+        const pages = ['home', 'sobre', 'servicos', 'portfolio', 'contato'];
+        
+        function navigate(targetPage) {
+            // Esconder todas as páginas
+            pages.forEach(page => {
+                const el = document.getElementById('page-' + page);
+                if (el) {
+                    el.classList.add('hidden-page');
+                    el.classList.remove('block');
+                }
+            });
+            
+            // Mostrar a página alvo
+            const targetEl = document.getElementById('page-' + targetPage);
+            if (targetEl) {
+                targetEl.classList.remove('hidden-page');
+                targetEl.classList.add('block');
+            }
+
+            // Atualizar links ativos no Desktop Nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if(link.getAttribute('data-target') === targetPage) {
+                    link.classList.remove('text-slate-400');
+                    link.classList.add('text-white');
+                } else {
+                    link.classList.add('text-slate-400');
+                    link.classList.remove('text-white');
+                }
+            });
+
+            // Voltar para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Fechar menu mobile se estiver aberto
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.querySelector('#mobile-menu-btn i');
+            if (!menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                icon.classList.remove('ph-x');
+                icon.classList.add('ph-list');
+            }
+
+            // Resetar e rodar animações (Scroll Reveal) novamente
+            setTimeout(() => {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.remove('active'));
+                reveal();
+            }, 50);
+        }
+
+        // 2. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')){
+                icon.classList.remove('ph-x');
+                icon.classList.add('ph-list');
+            } else {
+                icon.classList.remove('ph-list');
+                icon.classList.add('ph-x');
+            }
+        });
+
+        // 3. Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 50; 
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Iniciar animação na página inicial
+        setTimeout(reveal, 100);
+
+        // 4. Header Glassmorphism Dinâmico no Scroll
+        const header = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-lg', 'shadow-black/20');
+            } else {
+                header.classList.remove('shadow-lg', 'shadow-black/20');
+            }
+        });
+
+        // 5. Mock de Envio de Formulário
+        function showSuccessMessage() {
+            const msg = document.getElementById('success-msg');
+            msg.classList.remove('hidden');
+            setTimeout(() => {
+                msg.classList.add('hidden');
+                document.querySelector('form').reset();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
